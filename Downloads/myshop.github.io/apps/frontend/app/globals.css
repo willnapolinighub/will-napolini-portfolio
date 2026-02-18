@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 16px;
+    --border: 1px;
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --bg: #f8fafc;
+    --fg: #1a1a1a;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --border-color: rgba(0, 0, 0, 0.08);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --gradient: linear-gradient(135deg, #28F29C 0%, #0CB8E0 50%, #635DFF 100%);
+    --safe-area-top: env(safe-area-inset-top, 0px);
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-area-left: env(safe-area-inset-left, 0px);
+    --safe-area-right: env(safe-area-inset-right, 0px);
+    
+    /* Semantic text colors - light mode */
+    --text-primary: #1a1a1a;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+    --text-tertiary: #9ca3af;
+    --text-placeholder: #d1d5db;
+    --text-error: #ef4444;
+    --text-success: #22c55e;
+    --text-warning: #f59e0b;
+    --text-info: #3b82f6;
+  }
+
+  .dark {
+    --bg: radial-gradient(circle at 20% 30%, hsl(210, 34%, 12%) 0%, hsl(210, 38%, 7%) 100%);
+    --fg: rgba(255, 255, 255, 0.92);
+    --card-bg: rgba(30, 41, 59, 0.85);
+    --border-color: hsl(210, 32%, 25%);
+    --shadow: 0 8px 32px rgba(12, 184, 224, 0.15);
+    
+    /* Semantic text colors - dark mode (WCAG AA compliant) */
+    --text-primary: rgba(255, 255, 255, 0.92);
+    --text-secondary: rgba(255, 255, 255, 0.78);
+    --text-muted: rgba(255, 255, 255, 0.60);
+    --text-tertiary: rgba(255, 255, 255, 0.45);
+    --text-placeholder: rgba(255, 255, 255, 0.35);
+    --text-error: #f87171;
+    --text-success: #4ade80;
+    --text-warning: #fbbf24;
+    --text-info: #60a5fa;
+  }
+
+  html {
+    height: 100%;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--fg);
+    transition: background-color 0.6s var(--ease), color 0.3s var(--ease);
+    -webkit-font-smoothing: antialiased;
+    height: 100%;
+    overscroll-behavior: none;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  .dark body {
+    background: var(--bg);
+    background-attachment: fixed;
+  }
+
+  .app-container {
+    padding-top: var(--safe-area-top);
+    padding-bottom: var(--safe-area-bottom);
+    padding-left: var(--safe-area-left);
+    padding-right: var(--safe-area-right);
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: var(--border) solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: all 0.3s var(--ease);
+  }
+
+  @media (hover: hover) {
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+    .dark .glass-card:hover {
+      box-shadow: 0 12px 40px rgba(12, 184, 224, 0.2);
+    }
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #28F29C 0%, #0CB8E0 50%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-bg {
+    background: linear-gradient(135deg, #28F29C 0%, #0CB8E0 50%);
+  }
+
+  .profile-img {
+    background: linear-gradient(135deg, #28F29C 0%, #0CB8E0 50%);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+  }
+
+  .category-filter {
+    @apply px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer whitespace-nowrap border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5;
+  }
+
+  .category-filter.active {
+    @apply gradient-bg text-white border-transparent;
+  }
+
+  .shop-card {
+    @apply relative overflow-hidden transition-all;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .blog-card {
+    @apply w-full p-3 transition-all cursor-pointer rounded-xl;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .dark .blog-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-black/50 transition-opacity;
+  }
+
+  .modal-content {
+    @apply glass-card w-11/12 max-w-md mx-auto rounded-xl shadow-lg z-50 overflow-y-auto max-h-[90vh] p-6;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-lg gradient-bg text-white font-medium transition-all hover:opacity-90 hover:-translate-y-0.5;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+  .scrollbar-thin {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-thin::-webkit-scrollbar { display: none; }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(100%); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out forwards;
+  }
+
+  /* Semantic text color utilities */
+  .text-primary { color: var(--text-primary); }
+  .text-secondary { color: var(--text-secondary); }
+  .text-muted { color: var(--text-muted); }
+  .text-tertiary { color: var(--text-tertiary); }
+  .text-placeholder { color: var(--text-placeholder); }
+  .text-error { color: var(--text-error); }
+  .text-success { color: var(--text-success); }
+  .text-warning { color: var(--text-warning); }
+  .text-info { color: var(--text-info); }
+
+  /* Gradient for icons */
+  .gradient-icon {
+    background: linear-gradient(135deg, #28F29C 0%, #0CB8E0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-icon svg {
+    stroke: #0CB8E0;
+  }
+
+  /* Modal colors - for dark background containers */
+  .modal-title {
+    color: white;
+  }
+
+  .modal-text {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .modal-muted {
+    color: rgba(255, 255, 255, 0.60);
+  }
+
+  .modal-label {
+    color: rgba(255, 255, 255, 0.50);
+  }
+}
