@@ -7,7 +7,7 @@
 [![Next.js 14](https://img.shields.io/badge/Next.js-14-black)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue)](#)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/willnapolini/myshop.github.io&root-directory=apps/frontend&env=ADMIN_API_URL,ADMIN_API_KEY&envDescription=ADMIN_API_URL%3D%20your%20deployed%20admin%20URL.%20ADMIN_API_KEY%3D%20same%20key%20as%20admin%20app.&envLink=https://github.com/willnapolini/myshop.github.io/blob/main/apps/frontend/.env.example)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/willnapolinighub/will-napolini-portfolio-site&env=ADMIN_API_URL,ADMIN_API_KEY&envDescription=ADMIN_API_URL%3D%20your%20deployed%20admin%20URL.%20ADMIN_API_KEY%3D%20same%20key%20as%20admin%20app.&envLink=https://github.com/willnapolinighub/will-napolini-portfolio-site/blob/main/.env.example)
 
 ---
 
